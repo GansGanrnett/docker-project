@@ -12,7 +12,7 @@ COPY cmd/main.go ./cmd/main.go
 RUN CGO_ENABLED=0 GOOS=linux go build -o /app/catalog-app ./cmd
 
 # === Этап 2: Финальный продакшн рантайм ===
-FROM alpine:3.24
+FROM alpine:3.25
 WORKDIR /app
 RUN apk add --no-cache curl
 COPY --from=builder /app/catalog-app .
